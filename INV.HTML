@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>دعوتك — رحلة لندن | ساعة بيغ بن (صورة حقيقية)</title>
+  <meta name="description" content="دعوة تفاعلية: محطات الأمسية موزّعة على صورة حقيقية لساعة بيغ بن — 7 محطات." />
+  <meta name="theme-color" content="#f6f1e8" />
+  <style>
+    :root{
+      --bg:#f6f1e8;          /* أوف وايت فاتح */
+      --panel:#ffffff;       /* بطاقات فاتحة */
+      --muted:#6b7280;       /* نص ثانوي */
+      --fg:#111827;          /* نص أساسي داكن */
+      --accent:#b68900;      /* ذهبي لطيف */
+      --accent-2:#c28d07;    /* ذهبي أفتح */
+      --node:#f1c40f;        /* عقد التايملاين */
+      --glow: 0 0 18px rgba(193, 149, 0, .26);
+      --border:#e5e7eb;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Arabic", "Noto Sans", "Helvetica Neue", Arial; background:var(--bg); color:var(--fg)}
+    a{color:inherit}
+    .container{max-width:1100px; margin:0 auto; padding:24px}
+
+    /* ====== HERO ====== */
+    .hero{position:relative; overflow:hidden; border-radius:20px; background:#fff; border:1px solid var(--border); box-shadow:0 6px 18px rgba(0,0,0,.06); padding: clamp(20px, 5vw, 40px); text-align:center}
+    .hero h1{margin:0 0 8px; font-size:clamp(26px, 5vw, 46px); letter-spacing:.3px}
+    .hero p{margin:6px 0; color:var(--muted); font-size:clamp(14px, 2.2vw, 18px)}
+
+    /* ====== LAYOUT ====== */
+    .wrap{ display:grid; grid-template-columns: 1.1fr .9fr; gap:24px; margin:28px auto 8px; align-items:start }
+    @media (max-width: 980px){ .wrap{ grid-template-columns: 1fr } }
+
+    /* Tower image column */
+    .img-box{ position:relative; border:1px solid var(--border); border-radius:16px; overflow:hidden; background:#fff; display:grid; place-items:center }
+    .img-box img{ display:block; width:100%; height:74vh; object-fit:contain; background:linear-gradient(180deg, #fff, #f9f6ef) }
+
+    /* Hotspots */
+    .hot{ --s:20px; position:absolute; width:var(--s); height:var(--s); border-radius:999px; border:3px solid #fff; background:var(--node); box-shadow: var(--glow), 0 6px 14px rgba(0,0,0,.14); display:grid; place-items:center; transform:translate(-50%, -50%); cursor:pointer }
+    .hot:focus{ outline:none; box-shadow: 0 0 0 8px rgba(193,149,0,.12), var(--glow) }
+    .hot .pulse{ width:6px; height:6px; border-radius:50%; background:#fff9 }
+
+    /* Side panel */
+    .panel{ background: var(--panel); border:1px solid var(--border); border-radius:16px; padding:18px; box-shadow:0 8px 22px rgba(0,0,0,.06); min-height:180px }
+    .panel .time{ font-weight:700; color:var(--accent-2); letter-spacing:.3px; font-size:15px }
+    .panel .title{ font-size:clamp(18px, 3vw, 22px); margin:6px 0 10px }
+    .panel .desc{ color: var(--muted); line-height:1.85; font-size:15.5px }
+
+    .footer{ text-align:center; color:var(--muted); font-size:13.5px; margin:24px 0 8px }
+    .badge{ display:inline-flex; align-items:center; gap:8px; border:1px solid var(--border); border-radius:999px; padding:8px 14px; background:#fff; }
+    .dot{ width:8px; height:8px; border-radius:50%; background:var(--node); box-shadow: var(--glow) }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero" aria-label="دعوة الحفل">
+      <h1>رحلتنا إلى لندن تنتظرك</h1>
+      <p>المحطات موزّعة على ساعة بيغ بن — يرجى الضغط على العلامات المضيئة لعرض تفاصيل كل محطة</p>
+    </header>
+
+    <section class="wrap" aria-label="الجدول الزمني على صورة الساعة">
+      <div class="img-box">
+        <!-- الصورة مضمنة كـ data URI لضمان الظهور دائمًا -->
+        <img id="tower" alt="صورة حقيقية لساعة بيغ بن" src="D:\my files\ndnd\دعوة الحفل/111.PNG" />
+        <!-- ستُضاف العلامات برمجيًا -->
+      </div>
+
+      <aside class="panel" aria-live="polite">
+        <div class="time">يرجى الضغط على أي علامة على الصورة</div>
+        <h3 class="title">محطة الرحلة</h3>
+        <p class="desc">ستظهر تفاصيل كل محطة هنا.</p>
+      </aside>
+    </section>
+
+    <p class="footer">
+      <span class="badge"><span class="dot"></span> يرجى الضغط على العلامات لعرض تفاصيل كل محطة</span>
+    </p>
+  </div>
+
+  <script>
+    // ========================= بيانات المحطات =========================
+    const STOPS = [
+      { t:"3:00 – 3:30",  title:"المحطة الأولى - بوردنق",         desc:"تأكيد الحضور واستلام بطاقة الرحلة وختم الدخول ✈️." },
+      { t:"3:30 – 5:00",  title:"المحطة الثانية — بحيرة ويندرمير",  desc:"استرخاء على ضفاف البحيرة وجولة لطيفة 🏞️🛶🏊‍♀️." },
+      { t:"5:00 – 6:00",  title:"المحطة الثالثة — لاونج بريطاني",  desc:"استراحة خفيفة على الطريقة البريطانية لحين موعد الإقلاع 🍵🇬🇧." },
+      { t:"6:00 – 6:30",  title:"المحطة الرابعة — صلاة المغرب",     desc:"استراحة للصلاة" },
+      { t:"6:30 – 8:00",  title:"المحطة الخامسة — ترانزيت",         desc:"تجديد النشاط والتأهب للوجهة الرئيسية" },
+      { t:"8:00 – 8:30",  title:"المحطة السادسة — صلاة العشاء",     desc:"استراحة للصلاة" },
+      { t:"9:00 – 12:00", title:"المحطة السابعة — صالة الـVIP",      desc:"لقطات ختامية، وداع دافئ 🏁💛." }
+    ];
+
+    // تموضع العلامات (x%, y%) مناسب لصورة برج طولية
+    const POS = [ [50,10], [50,20], [50,30], [50,44], [50,60], [50,76], [50,90] ];
+
+    const box = document.querySelector('.img-box');
+    const img = document.getElementById('tower');
+    const panel = document.querySelector('.panel');
+    const Ptime = panel.querySelector('.time');
+    const Ptitle = panel.querySelector('.title');
+    const Pdesc = panel.querySelector('.desc');
+
+    function showStop(i){ const s = STOPS[i]; if(!s) return; Ptime.textContent = s.t; Ptitle.textContent = s.title; Pdesc.textContent = s.desc; }
+    function clearHot(){ box.querySelectorAll('.hot').forEach(n=> n.remove()); }
+    function placeHotspots(){
+      clearHot();
+      POS.forEach(([x,y],i)=>{
+        const b = document.createElement('button');
+        b.className = 'hot'; b.innerHTML = '<span class="pulse"></span>'; 
+        b.style.left = x+'%'; b.style.top = y+'%';
+        b.setAttribute('aria-label', STOPS[i].title + '، ' + STOPS[i].t);
+        b.setAttribute('tabindex','0');
+        b.addEventListener('click', ()=> showStop(i));
+        b.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showStop(i);} });
+        box.appendChild(b);
+      });
+      showStop(0);
+    }
+
+    // ====== اختبارات بسيطة (Console-only) ======
+    function tests(){
+      console.assert(img.complete && img.naturalWidth>0, 'TEST: image should be loaded');
+      const H = box.querySelectorAll('.hot');
+      console.assert(H.length === STOPS.length, 'TEST: hotspots count must equal stops', H.length, STOPS.length);
+      if(H[0]){ H[0].click(); console.assert(Ptitle.textContent.includes('المحطة الأولى'), 'TEST: first hotspot updates panel'); }
+      if(H[H.length-1]){ H[H.length-1].click(); console.assert(Ptitle.textContent.includes('المحطة السابعة'), 'TEST: last hotspot updates panel'); }
+      // اختبار إضافي: التأكد من وقت المحطة السابعة
+      console.assert(STOPS[6].t.includes('12:00'), 'TEST: last stop time should end at 12:00');
+      // اختبار إضافي: اسم محطة ويندرمير وتحديث الوصف عند الضغط عليها
+      if(H[1]){ H[1].click(); console.assert(Ptitle.textContent.includes('بحيرة ويندرمير'), 'TEST: second hotspot title'); }
+    }
+
+    // بدء التشغيل
+    (function init(){
+      if(img.complete && img.naturalWidth>0){ placeHotspots(); tests(); }
+      else { img.addEventListener('load', ()=>{ placeHotspots(); tests(); }, {once:true}); }
+    })();
+  </script>
+</body>
+</html>
